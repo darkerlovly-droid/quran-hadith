@@ -4,12 +4,46 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <meta name="description" content="بحث في القرآن الكريم مع التفسير، ومكتبة حديث من تسعة كتب مع شرح الأحاديث المتوفر مضمّنًا داخل الموقع." />
     <link rel="icon" href="data:," />
     <title>القرآن والتفسير ومكتبة الحديث</title>
     <link rel="stylesheet" href="./assets/main.f75e1f99e394.css" />
-    <script>window.__QH_EMBEDDED_EXPLAIN__ = true;</script>
-    <script type="module" src="./assets/main.f690747aeffb.js"></script>
+    <script>
+      window.__QH_EMBEDDED_EXPLAIN__ = true;
+      window.__QH_VERSION__ = "0e4cc23170995cd0";
+      // تحديث ذاتي: عند كل فتح يقارن الموقع إصداره بأحدث إصدار منشور
+      // (دون تخزين مؤقت)، وإن وُجد أحدث أعاد تحميل نفسه مرة واحدة فقط.
+      (function () {
+        var KEY = "qh-auto-updated-to";
+        function check() {
+          fetch("./version.json?t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (v) {
+              if (!v || !v.version || v.version === window.__QH_VERSION__) return;
+              try {
+                if (sessionStorage.getItem(KEY) === v.version) return;
+                sessionStorage.setItem(KEY, v.version);
+              } catch (e) {}
+              var u = new URL(location.href);
+              u.searchParams.set("v", v.version);
+              location.replace(u.toString());
+            })
+            .catch(function () {});
+        }
+        check();
+        addEventListener("pageshow", function (e) { if (e.persisted) check(); });
+        var last = Date.now();
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible" && Date.now() - last > 60000) {
+            last = Date.now(); check();
+          }
+        });
+      })();
+    </script>
+    <script type="module" src="./assets/main.0d91fbe6312a.js"></script>
   </head>
   <body>
     <div id="root"></div>
