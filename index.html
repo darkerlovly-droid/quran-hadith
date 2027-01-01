@@ -13,13 +13,13 @@
     <link rel="stylesheet" href="./assets/main.a9f5e3bfe635.css" />
     <script>
       window.__QH_EMBEDDED_EXPLAIN__ = true;
-      window.__QH_VERSION__ = "a8aa9cfdfcf4f69d";
+      window.__QH_VERSION__ = "b3d2447ab43fbba6";
       // تحديث ذاتي: عند كل فتح يقارن الموقع إصداره بأحدث إصدار منشور
       // (دون تخزين مؤقت)، وإن وُجد أحدث أعاد تحميل نفسه مرة واحدة فقط.
       (function () {
         var KEY = "qh-auto-updated-to";
         function check() {
-          try { if (sessionStorage.getItem("qh-exited") === "1") return; } catch (e) {}
+          try { var _ex = Number(sessionStorage.getItem("qh-exited")); if (_ex && Date.now() - _ex < 20000) return; } catch (e) {}
           fetch("./version.json?t=" + Date.now(), { cache: "no-store" })
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (v) {
@@ -44,7 +44,7 @@
         });
       })();
     </script>
-    <script type="module" src="./assets/main.9d72daf4cbbe.js"></script>
+    <script type="module" src="./assets/main.074af0ee0730.js"></script>
   </head>
   <body>
     <div id="root"></div>
