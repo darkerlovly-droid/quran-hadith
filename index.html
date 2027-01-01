@@ -10,10 +10,27 @@
     <meta name="description" content="بحث في القرآن الكريم مع التفسير، ومكتبة حديث من تسعة كتب مع شرح الأحاديث المتوفر مضمّنًا داخل الموقع." />
     <link rel="icon" href="data:," />
     <title>القرآن والتفسير ومكتبة الحديث</title>
-    <link rel="stylesheet" href="./assets/main.abdc48c85831.css" />
+    <link rel="stylesheet" href="./assets/main.25995e22c711.css" />
     <script>
       window.__QH_EMBEDDED_EXPLAIN__ = true;
-      window.__QH_VERSION__ = "251f7bd394246283";
+      window.__QH_VERSION__ = "76bfa4216239d200";
+      // نقطة الدخول لزر × فوق: يُسجل طول سجل المتصفح عند أول فتح
+      // وتُعلَّم صفحة الدخول، حتى ترجع ضغطة × دفعة واحدة إلى ما قبل
+      // النظام (للبرنامج الذي فُتح منه الرابط). التحديث الذاتي
+      // يستبدل الصفحة نفسها (?v=) فلا يُعاد التسجيل عندها.
+      (function () {
+        try {
+          var st = history.state;
+          if (!st || !st.qhEntry) {
+            var v = new URL(location.href).searchParams.get("v");
+            var updatedTo = sessionStorage.getItem("qh-auto-updated-to");
+            if (!(v && updatedTo === v && sessionStorage.getItem("qh-entry-history-length"))) {
+              sessionStorage.setItem("qh-entry-history-length", String(history.length));
+            }
+            history.replaceState({ qhEntry: true }, "", location.href);
+          }
+        } catch (e) {}
+      })();
       // تحديث ذاتي: عند كل فتح يقارن الموقع إصداره بأحدث إصدار منشور
       // (دون تخزين مؤقت)، وإن وُجد أحدث أعاد تحميل نفسه مرة واحدة فقط.
       (function () {
@@ -43,7 +60,7 @@
         });
       })();
     </script>
-    <script type="module" src="./assets/main.0fddd699ab52.js"></script>
+    <script type="module" src="./assets/main.4cf60f02ff31.js"></script>
   </head>
   <body>
     <div id="root"></div>
