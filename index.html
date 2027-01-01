@@ -10,75 +10,10 @@
     <meta name="description" content="بحث في القرآن الكريم مع التفسير، ومكتبة حديث من تسعة كتب مع شرح الأحاديث المتوفر مضمّنًا داخل الموقع." />
     <link rel="icon" href="data:," />
     <title>القرآن والتفسير ومكتبة الحديث</title>
-    <link rel="stylesheet" href="./assets/main.186303564897.css" />
+    <link rel="stylesheet" href="./assets/main.e42bbd3d478c.css" />
     <script>
       window.__QH_EMBEDDED_EXPLAIN__ = true;
-      window.__QH_VERSION__ = "a59a4f3d7ed6342e";
-      // نقطة الدخول لزر × فوق (إصلاح جذري 2027-01-01 بعد تجربة
-      // جهاز سليمان: ضغط × فاختفت وبقي النظام، لأن الرجوع هبط
-      // على خطوة سجل سابقة داخل النظام بنسخة أقدم بلا ×):
-      // يُحسب عدد خطوات الرجوع إلى ما قبل النظام من أول خطوة
-      // نظام في هذا التبويب، ويُحفظ في حالة خطوة السجل نفسها
-      // (qhBack) بreplaceState فقط — لا خطوة سجل جديدة أبداً من
-      // التحديث الذاتي ولا التنقل ولا البحث. ضغطة × تقفز بهذا
-      // العدد دفعة واحدة فوق كل خطوات النظام، ولا ترجع خطوة
-      // واحدة عمياء أبداً؛ فإن منع المتصفح الإقفال بقيت الشاشة
-      // كما هي و× ظاهرة.
-      (function () {
-        try {
-          sessionStorage.removeItem("qh-entry-history-length");
-          var st = history.state;
-          if (st && st.qhEntry && typeof st.qhBack === "number") {
-            sessionStorage.setItem("qh-back-steps", String(st.qhBack));
-            if (typeof st.qhFirst === "number") {
-              sessionStorage.setItem("qh-first-system-length", String(st.qhFirst));
-            }
-            sessionStorage.setItem("qh-system-in-tab", "1");
-            return;
-          }
-          var v = new URL(location.href).searchParams.get("v");
-          var pending = sessionStorage.getItem("qh-auto-update-pending");
-          var back, first;
-          if (v && pending === v && sessionStorage.getItem("qh-back-steps")) {
-            // تحديث ذاتي: استُبدلت الصفحة نفسها (?v=) فالموضع في
-            // السجل لم يتغير وعدد الخطوات كما هو. العلامة تُستهلك
-            // مرة واحدة حتى لا تُستعمل قديمة في فتح لاحق.
-            back = Number(sessionStorage.getItem("qh-back-steps"));
-            first = Number(sessionStorage.getItem("qh-first-system-length")) || history.length;
-            sessionStorage.removeItem("qh-auto-update-pending");
-          } else {
-            var nav = "";
-            try {
-              var entries = performance.getEntriesByType("navigation");
-              if (entries && entries[0]) nav = entries[0].type;
-            } catch (e2) {}
-            if (nav === "back_forward" || nav === "reload") {
-              // هبوط على خطوة نظام قديمة بلا علامة: موضعها غير
-              // مؤكد، فلا رجوع أعمى أبداً — × تُقفل فقط، وإن منع
-              // المتصفح بقيت الشاشة و× ظاهرة.
-              back = history.length;
-              first = Number(sessionStorage.getItem("qh-first-system-length")) || history.length;
-            } else {
-              // دخول جديد للنظام في هذا التبويب: إن سبقته خطوات
-              // نظام في التبويب نفسه بقي أولها هو المرجع، فتقفز ×
-              // فوقها كلها دفعة واحدة إلى ما قبل النظام.
-              var storedFirst = Number(sessionStorage.getItem("qh-first-system-length"));
-              if (sessionStorage.getItem("qh-system-in-tab") === "1" &&
-                  storedFirst >= 1 && storedFirst <= history.length) {
-                first = storedFirst;
-              } else {
-                first = history.length;
-              }
-              back = history.length - first + 1;
-            }
-          }
-          if (!(back >= 1)) back = 1;
-          sessionStorage.setItem("qh-first-system-length", String(first));
-          sessionStorage.setItem("qh-back-steps", String(back));
-          sessionStorage.setItem("qh-system-in-tab", "1");
-          history.replaceState({ qhEntry: true, qhBack: back, qhFirst: first }, "", location.href);
-        } catch (e) {}
-      })();
+      window.__QH_VERSION__ = "a98d0886289c03b8";
       // تحديث ذاتي: عند كل فتح يقارن الموقع إصداره بأحدث إصدار منشور
       // (دون تخزين مؤقت)، وإن وُجد أحدث أعاد تحميل نفسه مرة واحدة فقط.
       (function () {
@@ -91,7 +26,6 @@
               try {
                 if (sessionStorage.getItem(KEY) === v.version) return;
                 sessionStorage.setItem(KEY, v.version);
-                sessionStorage.setItem("qh-auto-update-pending", v.version);
               } catch (e) {}
               var u = new URL(location.href);
               u.searchParams.set("v", v.version);
@@ -109,7 +43,7 @@
         });
       })();
     </script>
-    <script type="module" src="./assets/main.a8c8f81f8c51.js"></script>
+    <script type="module" src="./assets/main.0fddd699ab52.js"></script>
   </head>
   <body>
     <div id="root"></div>
