@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./assets/main.e42bbd3d478c.css" />
     <script>
       window.__QH_EMBEDDED_EXPLAIN__ = true;
-      window.__QH_VERSION__ = "54e3c936c0d44a99";
+      window.__QH_VERSION__ = "61f530b4f86d7c2d";
       // تحديث ذاتي: عند كل فتح يقارن الموقع إصداره بأحدث إصدار منشور
       // (دون تخزين مؤقت)، وإن وُجد أحدث أعاد تحميل نفسه مرة واحدة فقط.
       (function () {
@@ -55,10 +55,13 @@
       // للزوار. يُقرأ في داش بورد نسخة سليمان فقط. الزيارة مرة
       // واحدة عند كل فتح جديد (حارس جلسة يمنع التكرار مع التنقل
       // الداخلي والتحديث الذاتي)، والبحث عند تنفيذه فعليًا لا مع
-      // كل حرف. بدأ العد في 2 يناير 2027 بتوقيت الرياض.
+      // كل حرف. صُفّر العدّاد بطلب سليمان في 2 يناير 2027 بتوقيت الرياض:
+      // مفاتيح Abacus جديدة (لاحقة v2) ومستند npoint جديد فارغ،
+      // فلا تُحسب زيارات التجربة السابقة، والصفحة القديمة المخزنة
+      // عند زائر تكتب في المفاتيح القديمة حتى تتحدث ذاتيًا.
       (function () {
         var HIT = "https://abacus.jasoncameron.dev/hit/quran-hadith-sulaiman.netlify.app/";
-        var DOC = "https://api.npoint.io/f48d90ef41de1d71ca0e";
+        var DOC = "https://api.npoint.io/09547fe93824d717eb3e";
         function riyadhDate() {
           return new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
         }
@@ -114,7 +117,7 @@
           }
         } catch (e) { counted = true; }
         if (counted) {
-          send("visits");
+          send("visits-v2");
           updateDoc(function (doc) { dayOf(doc, riyadhDate()).visits += 1; });
         }
         window.__QH_STATS__ = {
@@ -137,8 +140,8 @@
         var visibleSince = document.visibilityState === "visible" ? Date.now() : null;
         var remainder = 0;
         function sendUnit() {
-          send("visit-duration-15s");
-          send("visit-duration-15s-" + riyadhDate());
+          send("visit-duration-15s-v2");
+          send("visit-duration-15s-v2-" + riyadhDate());
         }
         function accrue() {
           if (visibleSince !== null) {
