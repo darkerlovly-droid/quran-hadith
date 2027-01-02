@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./assets/main.e42bbd3d478c.css" />
     <script>
       window.__QH_EMBEDDED_EXPLAIN__ = true;
-      window.__QH_VERSION__ = "79a9131860383897";
+      window.__QH_VERSION__ = "54e3c936c0d44a99";
       // تحديث ذاتي: عند كل فتح يقارن الموقع إصداره بأحدث إصدار منشور
       // (دون تخزين مؤقت)، وإن وُجد أحدث أعاد تحميل نفسه مرة واحدة فقط.
       (function () {
@@ -42,8 +42,139 @@
           }
         });
       })();
+      // إحصائيات مجهولة تمامًا (قرارات سليمان 2027-01-02: عدّاد
+      // لرابط الإخوان + مدة الزيارة + حفظ يومي بتوقيت الرياض مع
+      // اختيار فترة + إحصائيات بحث وأكثر الكلمات تكرارًا):
+      // خدمتان مجانيتان بلا تسجيل مشتركتان بين الرابط النظيف
+      // ورابط GitHub. Abacus للعدّادات الذرّية: مجموع الزيارات،
+      // ومجموع نبضات المدة (نبضة كل 15 ثانية ظاهرة، وإرسال أخير
+      // عند الإخفاء أو الإغلاق إن بقي نصف وحدة فأكثر) إجماليًا
+      // ويوميًا. ومستند JSON مجهول (npoint) لليومي: زيارات كل
+      // يوم، وعدد بحوث القرآن والحديث، وكلمات البحث بعدد مراتها
+      // في كل قسم — بلا أسماء ولا ربط بزائر ولا كوكيز، وغير ظاهر
+      // للزوار. يُقرأ في داش بورد نسخة سليمان فقط. الزيارة مرة
+      // واحدة عند كل فتح جديد (حارس جلسة يمنع التكرار مع التنقل
+      // الداخلي والتحديث الذاتي)، والبحث عند تنفيذه فعليًا لا مع
+      // كل حرف. بدأ العد في 2 يناير 2027 بتوقيت الرياض.
+      (function () {
+        var HIT = "https://abacus.jasoncameron.dev/hit/quran-hadith-sulaiman.netlify.app/";
+        var DOC = "https://api.npoint.io/f48d90ef41de1d71ca0e";
+        function riyadhDate() {
+          return new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
+        }
+        function send(key) {
+          fetch(HIT + key, { cache: "no-store", credentials: "omit", keepalive: true })
+            .catch(function () {});
+        }
+        function emptyDay() { return { visits: 0, qs: 0, hs: 0, q: {}, h: {} }; }
+        var chain = Promise.resolve();
+        function updateDoc(mutate) {
+          chain = chain.then(function () {
+            return fetch(DOC + "?t=" + Date.now(), { cache: "no-store", credentials: "omit" })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (doc) {
+                if (!doc || typeof doc !== "object" || !doc.days || typeof doc.days !== "object") {
+                  doc = { v: 1, days: {} };
+                }
+                mutate(doc);
+                var dates = Object.keys(doc.days).sort();
+                while (dates.length > 370) { delete doc.days[dates.shift()]; }
+                dates.forEach(function (d) {
+                  ["q", "h"].forEach(function (k) {
+                    var terms = doc.days[d] && doc.days[d][k];
+                    if (!terms) return;
+                    var keys = Object.keys(terms);
+                    if (keys.length <= 200) return;
+                    keys.sort(function (a, b) { return terms[b] - terms[a]; });
+                    keys.slice(200).forEach(function (t) { delete terms[t]; });
+                  });
+                });
+                return fetch(DOC, {
+                  method: "POST", cache: "no-store", credentials: "omit", keepalive: true,
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(doc),
+                });
+              })
+              .catch(function () {});
+          });
+        }
+        function dayOf(doc, date) {
+          if (!doc.days[date] || typeof doc.days[date] !== "object") doc.days[date] = emptyDay();
+          var day = doc.days[date];
+          if (!day.q || typeof day.q !== "object") day.q = {};
+          if (!day.h || typeof day.h !== "object") day.h = {};
+          return day;
+        }
+        var KEY = "qh-visit-counted";
+        var counted = false;
+        try {
+          if (!sessionStorage.getItem(KEY)) {
+            sessionStorage.setItem(KEY, "1");
+            counted = true;
+          }
+        } catch (e) { counted = true; }
+        if (counted) {
+          send("visits");
+          updateDoc(function (doc) { dayOf(doc, riyadhDate()).visits += 1; });
+        }
+        window.__QH_STATS__ = {
+          search: function (section, term) {
+            var clean = String(term || "").trim().replace(/\s+/g, " ").slice(0, 60);
+            if (!clean) return;
+            updateDoc(function (doc) {
+              var day = dayOf(doc, riyadhDate());
+              if (section === "quran") {
+                day.qs = (day.qs || 0) + 1;
+                day.q[clean] = (day.q[clean] || 0) + 1;
+              } else {
+                day.hs = (day.hs || 0) + 1;
+                day.h[clean] = (day.h[clean] || 0) + 1;
+              }
+            });
+          },
+        };
+        var UNIT = 15000;
+        var visibleSince = document.visibilityState === "visible" ? Date.now() : null;
+        var remainder = 0;
+        function sendUnit() {
+          send("visit-duration-15s");
+          send("visit-duration-15s-" + riyadhDate());
+        }
+        function accrue() {
+          if (visibleSince !== null) {
+            remainder += Date.now() - visibleSince;
+            visibleSince = document.visibilityState === "visible" ? Date.now() : null;
+          }
+          while (remainder >= UNIT) {
+            remainder -= UNIT;
+            sendUnit();
+          }
+        }
+        function flushRemainder() {
+          if (remainder >= UNIT / 2) {
+            remainder = 0;
+            sendUnit();
+          }
+        }
+        setInterval(accrue, 5000);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "hidden") {
+            accrue();
+            flushRemainder();
+          } else {
+            visibleSince = Date.now();
+          }
+        });
+        addEventListener("pagehide", function () {
+          accrue();
+          flushRemainder();
+        });
+        addEventListener("pageshow", function () {
+          visibleSince = document.visibilityState === "visible" ? Date.now() : null;
+        });
+      })();
     </script>
-    <script type="module" src="./assets/main.ce9816c3d0ad.js"></script>
+    <script type="module" src="./assets/main.1d60a0fe8f37.js"></script>
   </head>
   <body>
     <div id="root"></div>
